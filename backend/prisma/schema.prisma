@@ -1,0 +1,66 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+model Signup {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  AccountNumber String @unique
+  customerName String?
+  DateOfBirth DateTime?
+  Openingdate DateTime
+  username    String?
+  password    String
+  email       String   @unique
+  phoneNumber String?
+  productId   String
+  vendorId    String
+  initialBalance Int @default(0)
+  address String?
+  active Boolean @default(true)
+}
+
+
+model Login{
+  id   String   @id @default(auto()) @map("_id") @db.ObjectId
+  userDetail Json
+  Otp String
+  status Boolean @default(false)
+}
+
+
+model Transections{
+  id   String   @id @default(auto()) @map("_id") @db.ObjectId
+  fromUser Json
+  Amount Int?
+  toUser String
+  IFSC String?
+  description String?
+  transactionId String @unique
+  transactionType String?
+  tranSactionDate DateTime @default(now())
+}
+
+model TOTP {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @unique
+  otpCode   String
+  expiresAt DateTime
+}
+
+
+
+model Counter {
+  id   String @id @default(auto()) @map("_id") @db.ObjectId
+  name String @unique
+  seq  Int
+}

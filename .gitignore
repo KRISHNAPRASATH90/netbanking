@@ -1,0 +1,9 @@
+/backend/node_modules
+/backend/.env
+/backend/.gitignore
+/frontend/node_modules
+/frontend/.env
+/frontend/.gitignore
+/whatsapp/node_modules
+/whatsapp/.wwebjs_auth
+/whatsapp/.wwebjs_cache

@@ -1,0 +1,28 @@
+/* userIndex.css */
+
+.animate-fade {
+  animation: fadeIn 0.6s ease-in;
+}
+
+.animate-slide {
+  animation: slideIn 0.6s ease-in;
+}
+
+.animate-zoom {
+  animation: zoomIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
